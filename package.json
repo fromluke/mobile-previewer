@@ -1,0 +1,69 @@
+{
+  "name": "@fromluke/mobile-previewer",
+  "version": "0.1.0",
+  "description": "Mobile device shell for previewing React prototypes to clients. Drop your prototype inside <Previewer>, share the Vercel link.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fromluke/mobile-previewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fromluke/mobile-previewer/issues"
+  },
+  "homepage": "https://github.com/fromluke/mobile-previewer#readme",
+  "keywords": [
+    "react",
+    "preview",
+    "prototype",
+    "mobile",
+    "device-frame",
+    "iphone"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "main": "./dist/mobile-previewer.js",
+  "module": "./dist/mobile-previewer.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/mobile-previewer.js"
+    },
+    "./styles.css": "./dist/mobile-previewer.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.3.0"
+  }
+}

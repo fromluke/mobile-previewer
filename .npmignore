@@ -1,0 +1,8 @@
+src
+index.html
+vite.config.ts
+tsconfig*.json
+.github
+node_modules
+.DS_Store
+*.log

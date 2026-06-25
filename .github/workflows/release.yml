@@ -1,0 +1,64 @@
+name: Release
+
+# Publishes to npm when a version tag is pushed.
+#
+# Workflow:
+#   1. Local: `npm version patch` (or minor/major) — bumps version + creates tag v0.1.1
+#   2. Local: `git push --follow-tags`
+#   3. GitHub Actions sees the v*.*.* tag and runs this workflow:
+#      - Reinstalls cleanly
+#      - Type-checks + builds
+#      - Verifies the tag version matches package.json
+#      - Publishes to npm with provenance attestation
+#      - Creates a GitHub Release for the tag
+#
+# Required GitHub repo settings:
+#   - Secret NPM_TOKEN  (npm "Automation" token — works with 2FA)
+#   - In repo Actions settings: "Read and write permissions" for GITHUB_TOKEN
+#     (or rely on the explicit `permissions:` block below)
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # for creating the GitHub Release
+      id-token: write      # for npm provenance via OIDC
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run typecheck
+      - run: npm run build
+
+      # Guardrail: refuse to publish if the tag doesn't match package.json
+      # (prevents accidental `git tag v0.2.0` when package.json says 0.1.5).
+      - name: Verify tag matches package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION=${GITHUB_REF_NAME#v}
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
