@@ -216,6 +216,12 @@
   align-items: stretch;
   justify-content: stretch;
   flex: 0 0 auto;
+  /* `zoom` shrinks both the rendered size AND the layout box, so the
+     surrounding flex layout reflects the scaled size. Computed in JS
+     based on the tallest device + chrome, so scale is consistent across
+     device switches. Not in the transition list — resize should snap
+     instantly, not glide. */
+  zoom: var(--mp-scale, 1);
   transition:
     padding var(--mp-dur) var(--mp-ease),
     border-radius var(--mp-dur) var(--mp-ease);

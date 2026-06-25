@@ -235,8 +235,8 @@ Delete the default Vite styles in `src/index.css` (the previewer brings its own 
 git init
 git add .
 git commit -m "Initial prototype"
-# Create the repo at https://github.com/new (e.g. "csv-homepage")
-git remote add origin https://github.com/fromluke/csv-homepage.git
+# Create the repo at https://github.com/new (e.g. "cse-homepage")
+git remote add origin https://github.com/fromluke/cse-homepage.git
 git branch -M main
 git push -u origin main
 ```
@@ -244,7 +244,7 @@ git push -u origin main
 Then on Vercel:
 1. https://vercel.com/new → import the GitHub repo.
 2. Framework preset: **Vite**. Defaults are fine.
-3. Deploy → you get a URL like `csv-homepage.vercel.app` to share with the client.
+3. Deploy → you get a URL like `cse-homepage.vercel.app` to share with the client.
 
 Every `git push` to `main` redeploys.
 

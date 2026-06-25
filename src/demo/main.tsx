@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Previewer } from '../Previewer'
-import { DemoContent } from './DemoContent'
 
+// The base preview renders an empty white screen — consumers supply real
+// prototype content as children. To poke at the shell with placeholder
+// content during dev, wrap a child here.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Previewer client="Clean Simple Eats" title="PDP Optimizations • Rd 1">
-      <DemoContent />
-    </Previewer>
+    <Previewer />
   </StrictMode>,
 )

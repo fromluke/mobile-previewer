@@ -2,6 +2,12 @@
 
 Consumer docs are in [README.md](./README.md). This file is for sessions working on the package itself.
 
+## Working rules (read first)
+
+- **Never `git commit`, `git push`, `git tag`, `npm version`, or `npm publish` without explicit, in-message authorization from the user.** Showing the commands so the user can run them is fine; running them yourself is not. The publish pipeline is tag-triggered (see below) — a stray `npm version` would fire a real release.
+- Editing files, running builds, running tests, running the dev server — all fine without asking.
+- The author can be assumed to know git/npm fundamentals. Skip basics; flag the non-obvious.
+
 ## Architecture
 
 - **Single component, no provider.** `<Previewer>` owns device state. No context, no store, no router.
@@ -23,6 +29,17 @@ Consumer docs are in [README.md](./README.md). This file is for sessions working
 2. `vite build` — library mode (`vite.config.ts` checks `command === 'build'`), outputs `dist/mobile-previewer.{js,css}` + a rolled-up `index.d.ts`. React is externalized (peerDep).
 
 `npm run dev` runs Vite in regular HTML-entry mode against `index.html` → `src/demo/main.tsx`. The demo imports `Previewer` directly from the source, so changes hot-reload.
+
+## Release pipeline (tag-triggered)
+
+`.github/workflows/release.yml` publishes to npm on `v*.*.*` tag push. Flow:
+- User locally: `npm version patch` → commits package.json + creates tag.
+- User locally: `git push --follow-tags` → tag arrives on GitHub.
+- CI: typecheck, build, **verify the tag matches `package.json` version** (refuses to publish otherwise), `npm publish --provenance`, create a GitHub Release.
+
+Required GitHub secrets / settings (one-time): `NPM_TOKEN` (npm Granular Access Token, 2FA bypass, write scope on `@fromluke/mobile-previewer`), Actions → workflow permissions = "Read and write".
+
+Provenance + signature: every published version is cryptographically linked to the exact public commit it was built from (SLSA v1). Visible on the npm package page and in `npm view @fromluke/mobile-previewer dist.attestations`.
 
 ## When CSS conflicts arise
 
