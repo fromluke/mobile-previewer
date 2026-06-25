@@ -53,6 +53,7 @@
     "release": "npm version patch",
     "release:minor": "npm version minor",
     "release:major": "npm version major",
+    "preversion": "npm run typecheck && npm run build",
     "postversion": "git push --follow-tags"
   },
   "peerDependencies": {
