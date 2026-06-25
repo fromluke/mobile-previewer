@@ -4,7 +4,8 @@ Consumer docs are in [README.md](./README.md). This file is for sessions working
 
 ## Working rules (read first)
 
-- **Never `git commit`, `git push`, `git tag`, `npm version`, or `npm publish` without explicit, in-message authorization from the user.** Showing the commands so the user can run them is fine; running them yourself is not. The publish pipeline is tag-triggered (see below) — a stray `npm version` would fire a real release.
+- **`npm run release` (and the `:minor` / `:major` variants) is pre-authorized.** Run it freely whenever a coherent change is ready to ship. `release` is `npm version patch`; the `postversion` hook then runs `git push --follow-tags`, which triggers GitHub Actions → npm publish in one shot.
+- **Other git ops (`git commit`, `git push` on non-release commits) still need explicit per-message authorization.** "Commit and push this" in chat counts; "you can keep editing" doesn't.
 - Editing files, running builds, running tests, running the dev server — all fine without asking.
 - The author can be assumed to know git/npm fundamentals. Skip basics; flag the non-obvious.
 

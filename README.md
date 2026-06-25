@@ -166,12 +166,16 @@ From here on, every publish goes through CI — never manual.
 # edit code...
 git commit -am "Tighten dropdown caret"
 
-# Bumps version, creates commit + tag, runs prepublishOnly (which builds).
-npm version patch          # 0.1.0 → 0.1.1 (or `minor`, or `major`)
-
-# Pushes both the commit AND the tag — the tag is what triggers release.yml.
-git push --follow-tags
+# One command — bumps version, builds, commits, tags, pushes everything.
+# The `postversion` script pushes the tag, which fires release.yml.
+npm run release            # 0.1.0 → 0.1.1
+# or: npm run release:minor / npm run release:major
 ```
+
+Under the hood `npm run release` runs:
+1. `npm version patch` — bumps `package.json`, runs `prepublishOnly` (build), creates a commit + tag.
+2. `postversion` — `git push --follow-tags`, pushes the commit + tag.
+3. GitHub Actions sees the `v*.*.*` tag → publishes to npm with provenance.
 
 Watch the workflow run at https://github.com/fromluke/mobile-previewer/actions. When it goes green, the new version is live on npm.
 
