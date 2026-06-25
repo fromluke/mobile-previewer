@@ -234,10 +234,33 @@
   background: #fff;
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
   transition:
     width var(--mp-dur) var(--mp-ease),
     height var(--mp-dur) var(--mp-ease),
     border-radius var(--mp-dur) var(--mp-ease);
+}
+
+/* iOS Safari chrome — status bar at the top, URL+nav+home indicator at the
+   bottom. PNGs scale to the screen width; their aspect ratios determine the
+   height. Decorative (empty alt, no interaction). */
+.mp-browser-bar {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.mp-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
 }
 
 /* The prototype renders inside .mp-phone-screen. We make it the containing
